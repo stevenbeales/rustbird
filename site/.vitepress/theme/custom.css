@@ -1,0 +1,345 @@
+/* The kit's colours: orange #F0621F (the gear), violet #6E47F5 (the chevrons); docs/logo/mark.svg. */
+:root {
+  --vp-c-brand-1: #5b3fd9;
+  --vp-c-brand-2: #6a4ef0;
+  --vp-c-brand-3: #7c5cfc;
+  --vp-c-brand-soft: rgba(124, 92, 252, 0.14);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #6e47f5 20%, #f0621f 80%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #f0621f55 40%, #6e47f555 60%);
+  --vp-home-hero-image-filter: blur(56px);
+
+  --vp-button-brand-bg: #5b3fd9;
+  --vp-button-brand-hover-bg: #6a4ef0;
+  --vp-button-brand-active-bg: #4c32c4;
+}
+
+.dark {
+  --vp-c-brand-1: #a993ff;
+  --vp-c-brand-2: #9278ff;
+  --vp-c-brand-3: #7c5cfc;
+  --vp-c-brand-soft: rgba(124, 92, 252, 0.2);
+  --vp-button-brand-bg: #6a4ef0;
+  --vp-button-brand-hover-bg: #7c5cfc;
+  --vp-button-brand-active-bg: #5b3fd9;
+}
+
+.VPHero .image-src {
+  max-width: 240px;
+}
+/* On phones the mark sits above the headline; keep it small so the CTAs stay near the top. */
+@media (max-width: 639px) {
+  .VPHero .image-container {
+    width: 200px;
+    height: 150px;
+  }
+  .VPHero .image {
+    margin: -8px 0 24px;
+  }
+  .VPHero .image-src {
+    max-width: 150px;
+  }
+  .VPHero .image-bg {
+    width: 140px;
+    height: 140px;
+  }
+}
+@media (min-width: 960px) {
+  .VPHero .image-src {
+    max-width: 320px;
+  }
+}
+
+/* Home page sections below the hero and the feature cards. */
+.home-section {
+  margin-top: 64px;
+}
+.home-section > h2:first-child {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+.vp-doc .lede {
+  font-size: 1.1rem;
+  color: var(--vp-c-text-2);
+}
+
+/* Light/dark pairs of images. */
+html:not(.dark) .dark-only,
+html.dark .light-only {
+  display: none;
+}
+
+.screenshot {
+  display: block;
+  margin: 32px auto 0;
+  max-width: min(100%, 880px);
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* The numbers: a grid of stat tiles. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 24px 0 16px;
+}
+.stat {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 18px 20px;
+  background: var(--vp-c-bg-soft);
+}
+.stat .value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+.stat .label {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}
+
+/* "The Inertia way": three short steps. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.steps > div {
+  border-left: 3px solid var(--vp-c-brand-3);
+  padding: 4px 0 4px 16px;
+}
+.steps strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.vp-doc .steps p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-2);
+}
+
+/* The code example between the hero and the feature cards: same width and gutters as the
+   cards (VPFeatures: max-width 1152px, padding 24/48/64px), so their edges line up. */
+.home-code {
+  padding: 0 24px;
+  margin-bottom: 48px;
+}
+@media (min-width: 640px) {
+  .home-code {
+    padding: 0 48px;
+  }
+}
+@media (min-width: 960px) {
+  .home-code {
+    padding: 0 64px;
+  }
+}
+.home-code > .vp-doc {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0;
+}
+.home-code h2:first-child {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* The two code cards (CodeCard.vue), styled after inertia-rails.dev: dark in both themes, a
+   filename tab with the framework's icon, and the copy button in the header. Side by side in
+   one frame from 1024px (where inertia-rails.dev switches); below that, two cards with the
+   second stacked onto the first. Shiki's github-dark colours are used in both themes. */
+.code-cards {
+  --code-card-bg: #121215;
+  --code-card-line: rgba(255, 255, 255, 0.08);
+  margin: 24px 0 16px;
+}
+.code-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--code-card-bg);
+  border: 1px solid var(--code-card-line);
+  border-radius: 12px;
+  color: #e1e4e8;
+}
+.code-card + .code-card {
+  margin-top: -12px;
+  z-index: 1;
+  box-shadow:
+    0 -4px 16px -2px rgba(0, 0, 0, 0.4),
+    0 -2px 6px -1px rgba(0, 0, 0, 0.2);
+}
+.code-card:not(:last-child) {
+  padding-bottom: 12px;
+}
+.code-card-header {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 6px 48px 6px 8px;
+  border-bottom: 1px solid var(--code-card-line);
+}
+.code-card-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--code-card-line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  line-height: 1;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.code-card-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.code-card-icon.rust {
+  color: #f0845c;
+}
+.code-card-icon.react {
+  color: #61dafb;
+}
+
+/* The highlighted block VitePress renders into the card: no box of its own. */
+.vp-doc .code-card div[class*="language-"] {
+  position: static;
+  flex: 1;
+  margin: 0;
+  border-radius: 0 0 12px 12px;
+  background: transparent;
+}
+.vp-doc .code-card div[class*="language-"] pre {
+  padding: 12px 0;
+  /* Wrap long lines instead of scrolling sideways. */
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vp-doc .code-card div[class*="language-"] code {
+  display: block;
+  width: auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+/* Each source line is a .line span: a hanging indent keeps a wrapped continuation visibly
+   indented under its own line, the way an editor with soft wrap shows it. */
+.vp-doc .code-card div[class*="language-"] code .line {
+  display: inline-block;
+  width: 100%;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+.vp-doc .code-card div[class*="language-"] code {
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.vp-doc .code-card div[class*="language-"] > span.lang {
+  display: none;
+}
+html .vp-doc .code-card .shiki span {
+  color: var(--shiki-dark, inherit);
+}
+/* The copy button: always shown (faintly), at the right of the header. */
+.vp-doc .code-card div[class*="language-"] > button.copy {
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E");
+  background-size: 13px;
+  opacity: 0.5;
+}
+.vp-doc .code-card div[class*="language-"] > button.copy:hover,
+.vp-doc .code-card div[class*="language-"] > button.copy:focus-visible,
+.vp-doc .code-card div[class*="language-"] > button.copy.copied {
+  opacity: 1;
+}
+.vp-doc .code-card div[class*="language-"] > button.copy.copied {
+  width: 24px;
+  border-radius: 4px;
+  background-color: transparent;
+  background-image: var(--vp-icon-copied);
+}
+.vp-doc .code-card div[class*="language-"] > button.copy.copied::before {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .vp-doc .code-card div[class*="language-"] pre {
+    padding: 16px 0;
+  }
+  .vp-doc .code-card div[class*="language-"] code {
+    padding: 0 20px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 1024px) {
+  .code-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--code-card-bg);
+    border: 1px solid var(--code-card-line);
+    border-radius: 12px;
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.2),
+      0 1px 4px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+  }
+  .code-card,
+  .code-card + .code-card {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .code-card:not(:last-child) {
+    padding-bottom: 0;
+  }
+  .code-card + .code-card {
+    border-left: 1px solid var(--code-card-line);
+  }
+  .code-card-header {
+    padding: 8px 48px 0 12px;
+  }
+  /* The tab sits on the header's bottom rule and covers it, so it opens into its code. */
+  .code-card-tab {
+    align-self: flex-end;
+    margin-bottom: -1px;
+    height: 33px;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    background: var(--code-card-bg);
+  }
+}
+
+/* The one line under the home page's code cards. */
+.home-code .code-note {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--vp-c-text-2);
+}
